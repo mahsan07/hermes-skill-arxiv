@@ -1,63 +1,70 @@
 # How arXiv Works
 
-This page expands the concise contract in `SKILL.md`. The diagrams are static SVG files so they render directly on GitHub on both phones and desktop browsers.
+The visuals on this page are static SVGs, so they render directly on GitHub on phones and desktop browsers. Each one is generated from a model specific to this skill.
 
-## End-to-end workflow
+## System architecture
 
-![Step-by-step workflow for arXiv](../assets/workflow.svg)
+![Detailed system map for arXiv](../assets/system-map.svg)
 
-### 1. Define the question and evidence standard
+### Components
 
-At this stage, record the relevant input, the decision made, and the evidence that allows the workflow to continue. If the evidence is missing or contradictory, stop and report the blocker before moving to step 2.
-### 2. Discover the smallest relevant source set
+- **1. Research question:** participates in translate topic author or id into a query.
+- **2. arXiv query syntax:** participates in fetch metadata from arxiv.
+- **3. Paper metadata API:** participates in normalize titles authors dates and categories.
+- **4. Relevance filter:** participates in rank by relevance and recency.
+- **5. Source-linked results:** participates in retain canonical paper and pdf links.
 
-At this stage, record the relevant input, the decision made, and the evidence that allows the workflow to continue. If the evidence is missing or contradictory, stop and report the blocker before moving to step 3.
-### 3. Collect and normalize source details
+## Actor and data sequence
 
-At this stage, record the relevant input, the decision made, and the evidence that allows the workflow to continue. If the evidence is missing or contradictory, stop and report the blocker before moving to step 4.
-### 4. Compare evidence and resolve obvious conflicts
+![Actor and data sequence for arXiv](../assets/operation-sequence.svg)
 
-At this stage, record the relevant input, the decision made, and the evidence that allows the workflow to continue. If the evidence is missing or contradictory, stop and report the blocker before moving to step 5.
-### 5. Synthesize findings without overstating certainty
+### 1. Translate topic author or ID into a query
 
-At this stage, record the relevant input, the decision made, and the evidence that allows the workflow to continue. If the evidence is missing or contradictory, stop and report the blocker before moving to step 6.
-### 6. Return sources, caveats, and follow-up paths
+**Primary surface:** `Research question`
 
-At this stage, record the relevant input, the decision made, and the evidence that allows the workflow to continue. If the evidence is missing or contradictory, stop and report the blocker before moving to step 6.
+Record the concrete input, the operation performed, and the evidence produced at this stage. Continue only when the output is sufficient for the next stage; otherwise preserve the blocker and stop.
+### 2. Fetch metadata from arXiv
 
-## Safety boundary
+**Primary surface:** `arXiv query syntax`
 
-![Safety and approval boundaries for arXiv](../assets/safety-boundary.svg)
+Record the concrete input, the operation performed, and the evidence produced at this stage. Continue only when the output is sufficient for the next stage; otherwise preserve the blocker and stop.
+### 3. Normalize titles authors dates and categories
 
-The documented path is read-oriented. If the task expands into a write or external action, treat that as a new approval boundary.
+**Primary surface:** `Paper metadata API`
 
-The workflow must also stop when:
+Record the concrete input, the operation performed, and the evidence produced at this stage. Continue only when the output is sufficient for the next stage; otherwise preserve the blocker and stop.
+### 4. Rank by relevance and recency
 
-- The user does not own or control the target.
-- Authentication exists but the requested authority is unclear.
-- Inputs contain private material that is not necessary for the task.
-- A result cannot be verified independently.
-- The requested action conflicts with repository, platform, or organizational policy.
+**Primary surface:** `Relevance filter`
 
-## Evidence model
+Record the concrete input, the operation performed, and the evidence produced at this stage. Continue only when the output is sufficient for the next stage; otherwise preserve the blocker and stop.
+### 5. Retain canonical paper and PDF links
 
-| Stage | Evidence to retain |
-| --- | --- |
-| Scope | The exact request, target, constraints, and success criteria. |
-| Inspection | Source files, tool output, or current-state observations actually used. |
-| Decision | The reason for the selected path and any rejected alternatives that affect safety. |
-| Execution | The artifact or bounded operation result—not merely an attempt message. |
-| Verification | A direct check against the target and acceptance criteria. |
-| Handoff | Remaining risks, withheld actions, and the smallest useful next step. |
+**Primary surface:** `Source-linked results`
 
-## Reliability principles
+Record the concrete input, the operation performed, and the evidence produced at this stage. Continue only when the output is sufficient for the next stage; otherwise preserve the blocker and stop.
+### 6. Return a cited reading shortlist
 
-- Prefer the smallest reversible action that can answer the request.
-- Separate observed facts from interpretations.
-- Never infer permission from a logged-in session alone.
-- Treat failed or missing verification as an incomplete run.
-- Preserve user work and avoid unrelated changes.
+**Primary surface:** `Research question`
 
-## Capability boundary
+Record the concrete input, the operation performed, and the evidence produced at this stage. Continue only when the output is sufficient for the next stage; otherwise preserve the blocker and stop.
 
-It does not turn incomplete sources into certainty or remove the need to verify high-stakes claims. This package defines how to reason and verify; the adopter is responsible for connecting compatible tools and testing them in their own environment.
+## Example output shape
+
+![Illustrative output for arXiv](../assets/example-output.svg)
+
+The example is a visual contract: a real run may look different, but it should expose comparable state, provenance, and verification information. It is not presented as evidence of a live external action.
+
+## Decision and stop conditions
+
+![Decision guide for arXiv](../assets/decision-guide.svg)
+
+The workflow stops when the target is ambiguous, the relevant surface is unavailable or unauthorized, or the final artifact cannot be checked. A logged-in session or successful tool call is not by itself proof that the requested outcome is complete.
+
+## Verification checklist
+
+- Confirm every component shown in the system map exists in the target environment.
+- Trace the actor sequence using actual tool output or artifact state.
+- Compare the result with the example-output information contract.
+- Re-read or reopen the final artifact instead of trusting an attempt message.
+- Report omitted stages, unsupported capabilities, and remaining human decisions.
