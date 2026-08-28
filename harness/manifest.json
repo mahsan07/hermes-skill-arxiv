@@ -1,0 +1,85 @@
+{
+  "protocol_version": "0.1",
+  "skill": {
+    "id": "hermes-skill-arxiv",
+    "display_name": "arXiv",
+    "description": "Search arXiv papers by keyword, author, category, or ID and return source-linked results."
+  },
+  "task_profile": {
+    "category": "research",
+    "architecture": "pipeline",
+    "artifact": "feed",
+    "inputs": [
+      "Research question",
+      "arXiv query syntax"
+    ],
+    "outputs": [
+      "Source-linked results",
+      "Paper title",
+      "Authors",
+      "Published 2026",
+      "arXiv PDF"
+    ]
+  },
+  "modules": {
+    "memory": {
+      "strategy": "stage_artifact_log",
+      "responsibility": "Retain research question plus decisions, observations, and verification evidence needed to resume safely."
+    },
+    "planning": {
+      "strategy": "linear_gated_plan",
+      "responsibility": "Transform arxiv query syntax into the ordered, bounded stages defined by this skill."
+    },
+    "action": {
+      "strategy": "retrieve_normalize_synthesize_cite",
+      "responsibility": "Advance the workflow through paper metadata api while preserving stop conditions and user authority."
+    },
+    "capability": {
+      "strategy": "task_conditioned_minimum_capability_set",
+      "responsibility": "Expose source discovery and evidence-processing capabilities that preserve provenance and uncertainty."
+    }
+  },
+  "execution": {
+    "stages": [
+      "Translate topic author or ID into a query",
+      "Fetch metadata from arXiv",
+      "Normalize titles authors dates and categories",
+      "Rank by relevance and recency",
+      "Retain canonical paper and PDF links",
+      "Return a cited reading shortlist"
+    ],
+    "gates": [
+      "scope_and_authority_confirmed",
+      "capability_and_dependency_preflight",
+      "consequential_action_previewed_when_applicable",
+      "output_reopened_and_verified"
+    ]
+  },
+  "verification": {
+    "evidence": [
+      "Paper title",
+      "Authors",
+      "Published 2026",
+      "arXiv PDF"
+    ],
+    "metrics": [
+      "task_success",
+      "verification_pass_rate",
+      "tool_error_rate",
+      "repair_count",
+      "latency_ms",
+      "estimated_cost_usd"
+    ]
+  },
+  "failure_policy": {
+    "max_repairs": 2,
+    "schema_error": "repair_then_stop",
+    "permission_error": "stop_without_retry",
+    "verification_failure": "report_incomplete"
+  },
+  "maturity": {
+    "level": "executable_contract",
+    "runtime_scope": "validation_and_dry_run_planning",
+    "claim_boundary": "This repository validates and plans the harness contract; it does not claim live service execution or benchmark gains without a connected adapter and measured evidence."
+  }
+}
